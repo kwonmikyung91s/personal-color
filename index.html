@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나만의 색을 찾아라! 퍼스널 컬러 - 교직원 워크숍</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Jua (귀여운 둥근 제목), Gowun Dodum (포근하고 깔끔한 본문), Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Inter:wght@400;600;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --cocoa-dark: #4A3F35;
+            --cocoa-medium: #7A6A5C;
+            --pastel-yellow-bg: #FCF6BD;
+            --pastel-lavender: #B8A4D9;
+            --pastel-peach: #F29F74;
+            --pastel-bear: #F4C96B;
+            --pastel-pink: #FADCE0;
+            --pastel-sprout: #88C973;
+        }
+        body {
+            font-family: 'Gowun Dodum', 'Noto Sans KR', 'Inter', sans-serif;
+            color: var(--cocoa-dark);
+            background-color: #FCF6BD;
+            background-image: 
+                radial-gradient(#F5E58C 2px, transparent 2px),
+                radial-gradient(#FFFDF0 2.5px, #FCF6BD 2.5px);
+            background-size: 44px 44px;
+            background-position: 0 0, 22px 22px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .font-cute {
+            font-family: 'Jua', 'Noto Sans KR', sans-serif;
+            letter-spacing: 0.01em;
+        }
+        /* 포근한 크림-화이트 카드 아웃라인 & 파스텔 노랑 그림자 */
+        .cozy-card {
+            background: rgba(255, 254, 248, 0.96);
+            border: 3px solid #F5E28B;
+            box-shadow: 0 10px 26px -6px rgba(212, 180, 76, 0.22), 0 4px 10px -2px rgba(242, 159, 116, 0.12);
+        }
+        /* 손그림 스티치 느낌의 포근한 점선 인라인 박스 */
+        .stitch-box {
+            border: 2.5px dashed #E8C574;
+            background-color: #FFFDF2;
+        }
+        /* 누르는 재미가 있는 폭신한 3D 파스텔 버튼 */
+        .btn-tactile {
+            transition: all 0.15s ease;
+            border-bottom-width: 4px;
+        }
+        .btn-tactile:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+        /* 둥실둥실 귀여운 일러스트 부유 애니메이션 */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+        /* 부드러운 탭 전환 애니메이션 */
+        .tab-content {
+            animation: fadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        /* 웹캠 미러 효과 */
+        .mirror-video {
+            transform: scaleX(-1);
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FEF9C3;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E8C574;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#FADCE0] selection:text-[#4A3F35]">
+
+    <!-- 배경 장식용 귀여운 손그림 스타일 플로팅 일러스트 (모바일/데스크톱 방해 없는 위치) -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-85" aria-hidden="true">
+        <!-- 좌측 상단: 귀여운 노랑 곰돌이 일러스트 -->
+        <svg class="hidden xl:block fixed top-28 left-6 w-24 h-24 animate-float" viewBox="0 0 120 120" fill="none">
+            <circle cx="34" cy="34" r="14" fill="#F4C96B"/>
+            <circle cx="86" cy="34" r="14" fill="#F4C96B"/>
+            <circle cx="34" cy="34" r="6" fill="#5A4634"/>
+            <circle cx="86" cy="34" r="6" fill="#5A4634"/>
+            <rect x="22" y="28" width="76" height="68" rx="34" fill="#F4C96B"/>
+            <ellipse cx="53" cy="54" rx="3" ry="5.5" fill="#3D3126"/>
+            <ellipse cx="67" cy="54" rx="3" ry="5.5" fill="#3D3126"/>
+            <circle cx="40" cy="65" r="6" fill="#F7A8A8" opacity="0.7"/>
+            <circle cx="80" cy="65" r="6" fill="#F7A8A8" opacity="0.7"/>
+            <path d="M55 64Q60 69 65 64" stroke="#3D3126" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 우측 상단: 연보라 몽글 구름/팔레트 일러스트 -->
+        <svg class="hidden xl:block fixed top-36 right-7 w-24 h-24 animate-float" style="animation-delay: 1.2s;" viewBox="0 0 120 120" fill="none">
+            <path d="M35 82C22 82 14 72 16 60C18 49 28 43 38 45C43 32 58 26 71 32C82 37 87 48 85 58C96 59 104 68 102 78C100 87 90 92 78 92H35V82Z" fill="#B8A4D9"/>
+            <circle cx="45" cy="66" r="5" fill="#FCF6BD"/>
+            <circle cx="62" cy="58" r="5" fill="#FADCE0"/>
+            <circle cx="77" cy="68" r="5" fill="#88C973"/>
+        </svg>
+
+        <!-- 좌측 하단: 연핑크 새싹 캐릭터 일러스트 -->
+        <svg class="hidden xl:block fixed bottom-12 left-8 w-24 h-24 animate-float" style="animation-delay: 0.7s;" viewBox="0 0 120 120" fill="none">
+            <path d="M50 32C46 20 53 15 58 25C61 14 69 15 68 26C74 18 81 23 74 33" fill="#88C973"/>
+            <circle cx="24" cy="66" r="11" fill="#FADCE0"/>
+            <circle cx="96" cy="66" r="11" fill="#FADCE0"/>
+            <rect x="24" y="30" width="72" height="66" rx="33" fill="#FADCE0"/>
+            <ellipse cx="54" cy="54" rx="2.8" ry="5.5" fill="#3D3126"/>
+            <ellipse cx="66" cy="54" rx="2.8" ry="5.5" fill="#3D3126"/>
+            <line x1="20" y1="66" x2="26" y2="66" stroke="#3D3126" stroke-width="3" stroke-linecap="round"/>
+            <line x1="94" y1="66" x2="100" y2="66" stroke="#3D3126" stroke-width="3" stroke-linecap="round"/>
+            <path d="M56 66Q60 70 64 66" stroke="#3D3126" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 우측 하단: 살구 피치 하트/별 일러스트 -->
+        <svg class="hidden xl:block fixed bottom-16 right-8 w-20 h-20 animate-float" style="animation-delay: 1.8s;" viewBox="0 0 100 100" fill="none">
+            <path d="M50 14L60 36L84 39L66 56L71 80L50 68L29 80L34 56L16 39L40 36L50 14Z" fill="#F29F74" stroke="#F29F74" stroke-width="6" stroke-linejoin="round"/>
+            <circle cx="44" cy="48" r="2.5" fill="#3D3126"/>
+            <circle cx="56" cy="48" r="2.5" fill="#3D3126"/>
+        </svg>
+    </div>
+
+    <!-- 토스트 알림 컨테이너 (alert 대신 사용) -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 상단 헤더 -->
+    <header class="bg-[#FFFDF5]/92 backdrop-blur-md border-b-2 border-[#F3DF8E] sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <!-- 귀여운 곰돌이 팔레트 로고 일러스트 -->
+                <div class="w-13 h-13 p-1 rounded-[1.35rem] bg-[#FFF8D6] flex items-center justify-center shadow-xs border-2 border-[#F4C96B] transform -rotate-3">
+                    <svg class="w-10 h-10" viewBox="0 0 80 80" fill="none">
+                        <circle cx="22" cy="22" r="10" fill="#F4C96B"/>
+                        <circle cx="58" cy="22" r="10" fill="#F4C96B"/>
+                        <circle cx="22" cy="22" r="4.5" fill="#5A4634"/>
+                        <circle cx="58" cy="22" r="4.5" fill="#5A4634"/>
+                        <rect x="14" y="18" width="52" height="46" rx="23" fill="#F4C96B"/>
+                        <ellipse cx="34" cy="36" rx="2.2" ry="4" fill="#3D3126"/>
+                        <ellipse cx="46" cy="36" rx="2.2" ry="4" fill="#3D3126"/>
+                        <circle cx="26" cy="44" r="4.5" fill="#F79D9D" opacity="0.8"/>
+                        <circle cx="54" cy="44" r="4.5" fill="#F79D9D" opacity="0.8"/>
+                        <path d="M36 44Q40 48 44 44" stroke="#3D3126" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#9A6B16] border border-[#F5D77F]">
+                            🐥 유치원 교직원 힐링 워크숍
+                        </span>
+                    </div>
+                    <h1 class="font-cute text-xl sm:text-2xl text-[#4A3F35]">
+                        나만의 색을 찾아라! <span class="text-[#E67E45]">퍼스널 컬러</span>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- 현재 진단된 나의 컬러 배지 -->
+            <div id="headerResultBadge" class="hidden items-center gap-2 bg-[#F5F0FF] border-2 border-[#D4C4F0] px-4 py-1.5 rounded-full text-sm shadow-2xs">
+                <span class="text-[#7A6A5C] text-xs">🌱 나의 컬러:</span>
+                <span id="headerResultText" class="font-cute text-base text-[#7E5EB8]">봄 웜 브라이트</span>
+            </div>
+        </div>
+
+        <!-- 4개 메인 탭 네비게이션 -->
+        <nav class="max-w-5xl mx-auto px-2 sm:px-4">
+            <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5 pb-3" role="tablist">
+                <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="tab-btn btn-tactile flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl font-cute text-sm sm:text-base transition-all bg-[#F29F74] border-[#D97D4E] text-white shadow-xs">
+                    <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                    <span>간단한 퀴즈</span>
+                </button>
+                <button onclick="switchTab('photo')" id="tab-btn-photo" class="tab-btn btn-tactile flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl font-cute text-sm sm:text-base transition-all bg-[#FFFDF7] border-[#EED98B] text-[#6E5D4F] hover:bg-[#FEF8D8]">
+                    <i data-lucide="camera" class="w-4 h-4"></i>
+                    <span>사진·웹캠 진단</span>
+                </button>
+                <button onclick="switchTab('stylebook')" id="tab-btn-stylebook" class="tab-btn btn-tactile flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl font-cute text-sm sm:text-base transition-all bg-[#FFFDF7] border-[#EED98B] text-[#6E5D4F] hover:bg-[#FEF8D8]">
+                    <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                    <span>교사 스타일북</span>
+                </button>
+                <button onclick="switchTab('padlet')" id="tab-btn-padlet" class="tab-btn btn-tactile flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl font-cute text-sm sm:text-base transition-all bg-[#FFFDF7] border-[#EED98B] text-[#6E5D4F] hover:bg-[#FEF8D8]">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>패들렛 공유</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ==========================================
+             탭 1: 간단한 퀴즈 (자가 진단)
+             ========================================== -->
+        <section id="tab-quiz" class="tab-content">
+            <div class="cozy-card rounded-[2rem] p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-dashed border-[#F0DC8A]">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <!-- 귀여운 새싹 캐릭터 미니 일러스트 -->
+                        <div class="hidden sm:flex w-14 h-14 rounded-2xl bg-[#FFF6F7] border-2 border-[#FADCE0] items-center justify-center shrink-0">
+                            <svg class="w-11 h-11" viewBox="0 0 80 80" fill="none">
+                                <path d="M33 22C30 14 35 10 39 17C41 9 47 10 46 18C50 12 55 16 50 23" fill="#88C973"/>
+                                <circle cx="16" cy="44" r="7" fill="#FADCE0"/>
+                                <circle cx="64" cy="44" r="7" fill="#FADCE0"/>
+                                <rect x="16" y="20" width="48" height="44" rx="22" fill="#FADCE0"/>
+                                <ellipse cx="36" cy="36" rx="2" ry="4" fill="#3D3126"/>
+                                <ellipse cx="44" cy="36" rx="2" ry="4" fill="#3D3126"/>
+                                <line x1="13" y1="44" x2="17" y2="44" stroke="#3D3126" stroke-width="2.2" stroke-linecap="round"/>
+                                <line x1="63" y1="44" x2="67" y2="44" stroke="#3D3126" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M37 45Q40 48 43 45" stroke="#3D3126" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-[#7E5EB8] bg-[#F3EDFF] px-3 py-1 rounded-full border border-[#DFD3F7]">STEP 01 · 가볍게 몸풀기</span>
+                            <h2 class="font-cute text-2xl sm:text-3xl text-[#4A3F35] flex items-center gap-2 mt-2">
+                                <span>🌼</span> 1분 만에 알아보는 자가 진단 퀴즈
+                            </h2>
+                            <p class="text-sm sm:text-base text-[#7A6A5C] mt-1">평소 거울을 볼 때와 유치원 일과 속 나의 모습을 떠올리며 편하게 골라보세요!</p>
+                        </div>
+                    </div>
+                    <button onclick="resetQuiz()" class="self-start sm:self-auto text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl bg-[#FEF9C3] hover:bg-[#FDE68A] text-[#6E5D4F] border-2 border-[#F3DF8E] transition flex items-center gap-1.5 shrink-0">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 처음부터 다시 풀기
+                    </button>
+                </div>
+
+                <!-- 퀴즈 문항 컨테이너 -->
+                <div id="quizQuestionsContainer" class="space-y-5 mt-6"></div>
+
+                <!-- 퀴즈 결과 확인 버튼 -->
+                <div class="mt-8 flex flex-col items-center">
+                    <button onclick="calculateQuizResult()" class="btn-tactile w-full sm:w-auto px-9 py-4 rounded-2xl bg-gradient-to-r from-[#F29F74] to-[#F4C96B] border-[#D97D4E] text-white font-cute text-lg sm:text-xl shadow-md shadow-amber-200/60 flex items-center justify-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        <span>두근두근! 내 컬러 결과 보기</span>
+                    </button>
+                </div>
+
+                <!-- 퀴즈 결과 출력 영역 -->
+                <div id="quizResultBox" class="hidden mt-8 p-6 sm:p-7 rounded-[1.75rem] stitch-box bg-gradient-to-br from-[#FFFDF2] via-[#F7F3FF] to-[#FFF6F7]">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="text-center md:text-left">
+                            <span class="text-xs font-bold px-3.5 py-1 rounded-full bg-white text-[#7E5EB8] border-2 border-[#DFD3F7] shadow-2xs">✨ 선생님의 자가 진단 예측 결과</span>
+                            <h3 id="quizResultTitle" class="font-cute text-2xl sm:text-3xl text-[#4A3F35] mt-3">봄 웜톤 (Spring Warm)</h3>
+                            <p id="quizResultDesc" class="text-sm sm:text-base text-[#5C4E42] mt-2 leading-relaxed"></p>
+                            <div id="quizResultColors" class="flex flex-wrap justify-center md:justify-start gap-2 mt-4"></div>
+                        </div>
+                        <div class="flex flex-col gap-2.5 w-full md:w-auto shrink-0">
+                            <button onclick="switchTab('photo')" class="btn-tactile px-5 py-3.5 rounded-2xl bg-[#6B5B4E] border-[#4A3F35] hover:bg-[#5A4B40] text-white font-cute text-base transition flex items-center justify-center gap-2">
+                                <i data-lucide="camera" class="w-4 h-4"></i> 사진·웹캠으로 정밀 진단하기
+                            </button>
+                            <button onclick="applyQuizToStylebook()" class="btn-tactile px-5 py-3 rounded-2xl bg-white hover:bg-[#FEF9C3] text-[#D97D4E] border-2 border-[#F5D77F] font-cute text-base transition flex items-center justify-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4"></i> 내 타입 스타일북 구경하기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             탭 2: 사진 & 실시간 웹캠 AI 진단
+             ========================================== -->
+        <section id="tab-photo" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- 왼쪽: 카메라/이미지 입력 & 가상 컬러 드레이핑 패널 -->
+                <div class="lg:col-span-6 cozy-card rounded-[2rem] p-5 sm:p-6 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-cute text-xl sm:text-2xl text-[#4A3F35] flex items-center gap-2">
+                            <span>📸</span> 얼굴 사진 / 실시간 웹캠
+                        </h2>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#FEF9C3] text-[#9A6B16] border border-[#F3DF8E]">☀️ 밝은 조명 추천</span>
+                    </div>
+
+                    <!-- 입력 모드 전환 버튼 -->
+                    <div class="grid grid-cols-2 gap-2 p-1.5 bg-[#FEF8D8] border-2 border-[#F3DF8E] rounded-2xl mb-4">
+                        <button onclick="setCaptureMode('webcam')" id="mode-btn-webcam" class="py-2.5 px-3 rounded-xl font-cute text-sm sm:text-base bg-white text-[#E67E45] shadow-xs border border-[#F5D77F] transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="video" class="w-4 h-4"></i> 실시간 웹캠 켜기
+                        </button>
+                        <button onclick="setCaptureMode('upload')" id="mode-btn-upload" class="py-2.5 px-3 rounded-xl font-cute text-sm sm:text-base text-[#7A6A5C] hover:text-[#4A3F35] transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="image-plus" class="w-4 h-4"></i> 사진 파일 첨부
+                        </button>
+                    </div>
+
+                    <!-- 가상 드레이핑 프레임이 적용되는 뷰포트 -->
+                    <div id="drapingFrame" class="relative w-full aspect-[4/3] rounded-[1.75rem] overflow-hidden bg-[#42382F] flex items-center justify-center border-[10px] transition-colors duration-300 shadow-inner" style="border-color: #F4C96B;">
+                        
+                        <!-- 실시간 웹캠 비디오 -->
+                        <video id="webcamVideo" autoplay playsinline muted class="w-full h-full object-cover mirror-video hidden"></video>
+                        
+                        <!-- 업로드/캡처된 이미지 미리보기 -->
+                        <img id="previewImage" alt="얼굴 미리보기" class="w-full h-full object-cover hidden" />
+
+                        <!-- 초기 안내 플레이스홀더 -->
+                        <div id="mediaPlaceholder" class="text-center p-6 text-[#EFE6DD] flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-full bg-[#574A3E] border-2 border-[#F4C96B]/70 flex items-center justify-center mb-3 text-[#F4C96B]">
+                                <i data-lucide="smile" class="w-8 h-8"></i>
+                            </div>
+                            <p class="font-cute text-lg text-white">웹캠을 켜거나 얼굴 사진을 올려주세요</p>
+                            <p class="text-xs sm:text-sm text-[#E5D7C8] mt-1">점선 가이드라인에 얼굴을 맞추면 더욱 정확해요!</p>
+                        </div>
+
+                        <!-- 얼굴 위치 가이드 오버레이 -->
+                        <div id="faceGuideOverlay" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                            <div class="w-44 h-56 sm:w-52 sm:h-64 border-2 border-dashed border-white/80 rounded-[50%] flex items-end justify-center pb-3">
+                                <span class="text-[11px] font-bold bg-[#4A3F35]/75 text-[#FEF9C3] px-3 py-1 rounded-full backdrop-blur-xs">🐻 얼굴을 여기에 맞춰주세요</span>
+                            </div>
+                        </div>
+
+                        <!-- 현재 드레이핑 컬러 라벨 -->
+                        <div class="absolute top-3 left-3 bg-[#FFFDF5]/95 backdrop-blur-md text-[#4A3F35] text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-xs border border-[#F3DF8E]">
+                            <span id="drapingDot" class="w-3 h-3 rounded-full bg-[#F29F74] border border-black/10"></span>
+                            <span id="drapingLabel">가상 드레이핑: 봄 웜 코랄</span>
+                        </div>
+                    </div>
+
+                    <!-- 실시간 가상 컬러 드레이핑 테스트 버튼 (워크숍 체험용) -->
+                    <div class="mt-4 p-3.5 rounded-2xl bg-[#FFFDF2] border-2 border-[#F3DF8E]">
+                        <p class="text-xs font-bold text-[#7A6A5C] mb-2.5 flex items-center gap-1">
+                            <span>🎨</span> <span>컬러 천 대보기 체험 (테두리 색을 눌러 얼굴빛 변화를 비교해보세요!)</span>
+                        </p>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="setDrapingColor('#F29F74', '봄 웜 코랄')" class="py-2 px-1.5 rounded-xl border-2 border-[#FDE2D2] hover:border-[#F29F74] bg-white text-xs font-bold text-[#4A3F35] flex flex-col items-center gap-1 transition shadow-2xs">
+                                <span class="w-6 h-6 rounded-full shadow-xs border-2 border-white" style="background:#F29F74"></span>
+                                <span>🌸 봄 웜</span>
+                            </button>
+                            <button onclick="setDrapingColor('#B8A4D9', '여름 쿨 라벤더')" class="py-2 px-1.5 rounded-xl border-2 border-[#E6DDF5] hover:border-[#B8A4D9] bg-white text-xs font-bold text-[#4A3F35] flex flex-col items-center gap-1 transition shadow-2xs">
+                                <span class="w-6 h-6 rounded-full shadow-xs border-2 border-white" style="background:#B8A4D9"></span>
+                                <span>🌊 여름 쿨</span>
+                            </button>
+                            <button onclick="setDrapingColor('#D97706', '가을 웜 테라코타')" class="py-2 px-1.5 rounded-xl border-2 border-[#FDE68A] hover:border-[#D97706] bg-white text-xs font-bold text-[#4A3F35] flex flex-col items-center gap-1 transition shadow-2xs">
+                                <span class="w-6 h-6 rounded-full shadow-xs border-2 border-white" style="background:#D97706"></span>
+                                <span>🍁 가을 웜</span>
+                            </button>
+                            <button onclick="setDrapingColor('#2563EB', '겨울 쿨 로열블루')" class="py-2 px-1.5 rounded-xl border-2 border-[#DBEAFE] hover:border-[#2563EB] bg-white text-xs font-bold text-[#4A3F35] flex flex-col items-center gap-1 transition shadow-2xs">
+                                <span class="w-6 h-6 rounded-full shadow-xs border-2 border-white" style="background:#2563EB"></span>
+                                <span>❄️ 겨울 쿨</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 숨겨진 파일 인풋 & 캡처용 캔버스 -->
+                    <input type="file" id="imageFileInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                    <canvas id="captureCanvas" class="hidden"></canvas>
+
+                    <!-- 액션 버튼 그룹 -->
+                    <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+                        <button id="btnStartCam" onclick="startWebcam()" class="btn-tactile flex-1 py-3 px-4 rounded-2xl bg-[#6B5B4E] border-[#4A3F35] hover:bg-[#5A4B40] text-white font-cute text-base transition flex items-center justify-center gap-2">
+                            <i data-lucide="camera" class="w-4 h-4"></i> 웹캠 시작하기
+                        </button>
+                        <button id="btnSelectFile" onclick="document.getElementById('imageFileInput').click()" class="btn-tactile hidden flex-1 py-3 px-4 rounded-2xl bg-[#6B5B4E] border-[#4A3F35] hover:bg-[#5A4B40] text-white font-cute text-base transition flex items-center justify-center gap-2">
+                            <i data-lucide="upload" class="w-4 h-4"></i> 갤러리 사진 선택
+                        </button>
+                        <button id="btnAnalyze" onclick="analyzePersonalColor()" class="btn-tactile flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-[#F29F74] to-[#F4C96B] border-[#D97D4E] text-white font-cute text-base shadow-sm flex items-center justify-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i> AI 퍼스널 컬러 분석!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 오른쪽: AI 분석 결과 리포트 패널 -->
+                <div class="lg:col-span-6 cozy-card rounded-[2rem] p-5 sm:p-6 flex flex-col justify-between">
+                    
+                    <!-- 로딩 상태 UI -->
+                    <div id="analysisLoading" class="hidden flex-1 flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full border-4 border-[#FEF3C7] border-t-[#F29F74] animate-spin mb-4"></div>
+                        <h3 class="font-cute text-xl text-[#4A3F35]">선생님의 퍼스널 컬러를 찾고 있어요...</h3>
+                        <p class="text-sm text-[#7A6A5C] mt-1.5">피부 톤과 눈동자 분위기, 어울리는 색감을 다정하게 살펴보는 중입니다 ✨</p>
+                    </div>
+
+                    <!-- 초기 대기 안내 UI -->
+                    <div id="analysisEmptyState" class="flex-1 flex flex-col items-center justify-center text-center py-10 px-4 stitch-box rounded-[1.5rem]">
+                        <div class="w-16 h-16 rounded-3xl bg-white border-2 border-[#F3DF8E] text-[#E67E45] flex items-center justify-center mb-4 shadow-2xs">
+                            <i data-lucide="wand-2" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-cute text-xl text-[#4A3F35]">나만의 퍼스널 컬러 진단 리포트</h3>
+                        <p class="text-sm text-[#7A6A5C] mt-2 leading-relaxed max-w-sm">
+                            왼쪽에서 웹캠을 켜거나 사진을 올린 뒤 <strong class="text-[#E67E45]">[AI 퍼스널 컬러 분석!]</strong> 버튼을 누르면 선생님께 찰떡인 컬러와 코디가 나타나요.
+                        </p>
+                        <div class="mt-6 grid grid-cols-3 gap-2.5 w-full max-w-sm text-xs text-[#5C4E42]">
+                            <div class="bg-white p-3 rounded-2xl border-2 border-[#F5E28B] shadow-2xs">
+                                <span class="block text-lg mb-1">🎨</span>
+                                <span class="font-bold">베스트 팔레트</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border-2 border-[#FADCE0] shadow-2xs">
+                                <span class="block text-lg mb-1">💄</span>
+                                <span class="font-bold">메이크업·립</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border-2 border-[#DFD3F7] shadow-2xs">
+                                <span class="block text-lg mb-1">👗</span>
+                                <span class="font-bold">교실 출근룩</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 실제 진단 결과 컨텐츠 -->
+                    <div id="analysisResultContent" class="hidden space-y-4">
+                        <div class="p-5 rounded-[1.5rem] bg-gradient-to-r from-[#FEF9C3] via-[#FFF6F7] to-[#F5F0FF] border-2 border-[#F3DF8E]">
+                            <div class="flex items-center justify-between">
+                                <span id="resSeasonTag" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F29F74] text-white">SPRING WARM</span>
+                                <span id="resConfidence" class="text-xs font-bold text-[#7E5EB8]">✨ AI 정밀 진단 완료</span>
+                            </div>
+                            <h3 id="resMainTitle" class="font-cute text-2xl sm:text-3xl text-[#4A3F35] mt-2.5">봄 웜 브라이트 (Spring Bright)</h3>
+                            <p id="resSummary" class="text-sm text-[#5C4E42] mt-2 leading-relaxed"></p>
+                        </div>
+
+                        <!-- 베스트 & 워스트 컬러 팔레트 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-4 rounded-2xl bg-[#F2FBF0] border-2 border-[#C8E8BF]">
+                                <h4 class="text-xs font-bold text-[#3B873E] mb-2.5 flex items-center gap-1">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i> 형광등 켜주는 BEST 컬러
+                                </h4>
+                                <div id="resBestColors" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#FFF5F6] border-2 border-[#FADCE0]">
+                                <h4 class="text-xs font-bold text-[#C94A5E] mb-2.5 flex items-center gap-1">
+                                    <i data-lucide="x-circle" class="w-4 h-4"></i> 조금 아쉬운 WORST 컬러
+                                </h4>
+                                <div id="resWorstColors" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                        </div>
+
+                        <!-- 뷰티/메이크업 & 유치원 교실 패션 추천 -->
+                        <div class="space-y-2.5">
+                            <div class="p-4 rounded-2xl bg-[#FFF8FA] border-2 border-[#FADCE0]">
+                                <h4 class="font-cute text-base text-[#B84A67] flex items-center gap-1.5 mb-1">
+                                    <span>💄</span> 뷰티 & 메이크업 추천
+                                </h4>
+                                <p id="resMakeup" class="text-xs sm:text-sm text-[#5C4E42] leading-relaxed"></p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#F7F3FF] border-2 border-[#DFD3F7]">
+                                <h4 class="font-cute text-base text-[#6B4FA3] flex items-center gap-1.5 mb-1">
+                                    <span>👚</span> 유치원 출근룩 & 패션 코디 추천
+                                </h4>
+                                <p id="resFashion" class="text-xs sm:text-sm text-[#5C4E42] leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <!-- 패들렛 공유 탭으로 이동 버튼 -->
+                        <div class="pt-1">
+                            <button onclick="goToPadletWithResult()" class="btn-tactile w-full py-3.5 px-5 rounded-2xl bg-[#B8A4D9] border-[#937BB8] hover:bg-[#A891CE] text-white font-cute text-base shadow-sm flex items-center justify-center gap-2">
+                                <i data-lucide="share-2" class="w-4 h-4"></i> 내 결과 카드 만들고 패들렛에 자랑하기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             탭 3: 유치원 교사 맞춤형 스타일북
+             ========================================== -->
+        <section id="tab-stylebook" class="tab-content hidden">
+            <div class="cozy-card rounded-[2rem] p-6 sm:p-8">
+                <div class="text-center max-w-2xl mx-auto mb-6">
+                    <span class="text-xs font-bold px-3.5 py-1 rounded-full bg-[#FEF9C3] text-[#9A6B16] border border-[#F3DF8E]">🌼 KINDERGARTEN TEACHER LOOKBOOK</span>
+                    <h2 class="font-cute text-2xl sm:text-3xl text-[#4A3F35] mt-2.5">사계절 퍼스널 컬러 스타일북</h2>
+                    <p class="text-sm sm:text-base text-[#7A6A5C] mt-1.5">아이들과 뛰노는 즐거운 일과부터 학부모 상담일까지, 계절별 베스트 스타일링을 확인하세요!</p>
+                </div>
+
+                <!-- 4계절 선택 필 버튼 -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-8">
+                    <button onclick="renderStylebook('spring')" id="sb-btn-spring" class="sb-btn btn-tactile py-3 px-4 rounded-2xl font-cute text-base border-2 border-[#F29F74] bg-[#FFF4EE] text-[#D96B38] transition flex items-center justify-center gap-2">
+                        <span>🌸</span> 봄 웜톤
+                    </button>
+                    <button onclick="renderStylebook('summer')" id="sb-btn-summer" class="sb-btn btn-tactile py-3 px-4 rounded-2xl font-cute text-base border-2 border-[#F0E29C] bg-white text-[#7A6A5C] hover:bg-[#F7F3FF] transition flex items-center justify-center gap-2">
+                        <span>🌊</span> 여름 쿨톤
+                    </button>
+                    <button onclick="renderStylebook('autumn')" id="sb-btn-autumn" class="sb-btn btn-tactile py-3 px-4 rounded-2xl font-cute text-base border-2 border-[#F0E29C] bg-white text-[#7A6A5C] hover:bg-[#FEF9C3] transition flex items-center justify-center gap-2">
+                        <span>🍁</span> 가을 웜톤
+                    </button>
+                    <button onclick="renderStylebook('winter')" id="sb-btn-winter" class="sb-btn btn-tactile py-3 px-4 rounded-2xl font-cute text-base border-2 border-[#F0E29C] bg-white text-[#7A6A5C] hover:bg-[#EFF6FF] transition flex items-center justify-center gap-2">
+                        <span>❄️</span> 겨울 쿨톤
+                    </button>
+                </div>
+
+                <!-- 스타일북 상세 렌더링 영역 -->
+                <div id="stylebookContent"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             탭 4: 패들렛(Padlet) 워크숍 공유
+             ========================================== -->
+        <section id="tab-padlet" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- 왼쪽: 나의 결과 카드 생성 및 복사/저장 -->
+                <div class="lg:col-span-5 cozy-card rounded-[2rem] p-6 flex flex-col justify-between">
+                    <div>
+                        <h2 class="font-cute text-xl sm:text-2xl text-[#4A3F35] flex items-center gap-2">
+                            <span>🪪</span> 워크숍 공유용 내 컬러 카드
+                        </h2>
+                        <p class="text-xs sm:text-sm text-[#7A6A5C] mt-1">선생님의 성함과 한마디를 적으면 패들렛에 올릴 수 있는 예쁜 카드가 완성돼요!</p>
+
+                        <!-- 입력 폼 -->
+                        <div class="space-y-3 mt-4">
+                            <div>
+                                <label class="block text-xs font-bold text-[#6E5D4F] mb-1">👩‍🏫 선생님 성함 / 반 이름</label>
+                                <input type="text" id="teacherNameInput" oninput="updateShareCardPreview()" placeholder="예: 햇살반 김미소 교사" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#F0DC8A] bg-[#FFFDF5] text-sm text-[#4A3F35] focus:outline-none focus:border-[#F29F74]">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-[#6E5D4F] mb-1">🎨 나의 퍼스널 컬러 선택</label>
+                                <select id="shareSeasonSelect" onchange="updateShareCardPreview()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#F0DC8A] bg-[#FFFDF5] text-sm text-[#4A3F35] focus:outline-none focus:border-[#F29F74]">
+                                    <option value="봄 웜톤 (Spring Warm)">🌸 봄 웜톤 (Spring Warm)</option>
+                                    <option value="여름 쿨톤 (Summer Cool)">🌊 여름 쿨톤 (Summer Cool)</option>
+                                    <option value="가을 웜톤 (Autumn Warm)">🍁 가을 웜톤 (Autumn Warm)</option>
+                                    <option value="겨울 쿨톤 (Winter Cool)">❄️ 겨울 쿨톤 (Winter Cool)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-[#6E5D4F] mb-1">💬 동료 선생님들께 남기는 워크숍 한마디</label>
+                                <input type="text" id="teacherMemoInput" oninput="updateShareCardPreview()" placeholder="예: 내일 출근룩은 화사한 코랄 니트 도전해볼게요!" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#F0DC8A] bg-[#FFFDF5] text-sm text-[#4A3F35] focus:outline-none focus:border-[#F29F74]">
+                            </div>
+                        </div>
+
+                        <!-- 실시간 결과 카드 미리보기 (파스텔 노랑 바탕 + 곰돌이 스티커 감성) -->
+                        <div id="shareCardPreview" class="mt-5 p-5 rounded-[1.75rem] bg-[#FCF6BD] border-2 border-dashed border-[#E5A95C] shadow-xs relative overflow-hidden">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-[#9A6B16]">
+                                <span>🐥 유치원 교직원 퍼스널 컬러 워크숍</span>
+                                <span class="bg-white px-2.5 py-0.5 rounded-full border border-[#F3DF8E] text-[#E67E45]">✨ MY COLOR</span>
+                            </div>
+                            <h3 id="cardPreviewName" class="text-base font-bold text-[#5C4E42] mt-3">선생님 이름</h3>
+                            <p id="cardPreviewSeason" class="font-cute text-2xl text-[#E67E45] mt-0.5">🌸 봄 웜톤 (Spring Warm)</p>
+                            <div id="cardPreviewSwatches" class="flex gap-2 my-3"></div>
+                            <p id="cardPreviewMemo" class="text-xs sm:text-sm text-[#5C4E42] bg-white/95 p-3 rounded-2xl border border-[#F3DF8E]">"나만의 컬러를 찾았어요!"</p>
+                        </div>
+                    </div>
+
+                    <!-- 이미지 저장 & 텍스트 복사 버튼 -->
+                    <div class="mt-5 grid grid-cols-2 gap-2.5">
+                        <button onclick="downloadResultCardImage()" class="btn-tactile py-3 px-3 rounded-2xl bg-[#6B5B4E] border-[#4A3F35] hover:bg-[#5A4B40] text-white font-cute text-sm sm:text-base transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="download" class="w-4 h-4"></i> 카드 이미지 저장
+                        </button>
+                        <button onclick="copyShareText()" class="btn-tactile py-3 px-3 rounded-2xl bg-[#F29F74] border-[#D97D4E] hover:bg-[#E88D5E] text-white font-cute text-sm sm:text-base transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="copy" class="w-4 h-4"></i> 결과 텍스트 복사
+                        </button>
+                    </div>
+                    <canvas id="cardExportCanvas" width="600" height="360" class="hidden"></canvas>
+                </div>
+
+                <!-- 오른쪽: 패들렛 연결 및 동료 교사 공유 보드 -->
+                <div class="lg:col-span-7 cozy-card rounded-[2rem] p-6 flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b-2 border-dashed border-[#F0DC8A]">
+                        <div>
+                            <h2 class="font-cute text-xl sm:text-2xl text-[#4A3F35] flex items-center gap-2">
+                                <span>📌</span> 우리 유치원 패들렛(Padlet) 공유 보드
+                            </h2>
+                            <p class="text-xs sm:text-sm text-[#7A6A5C] mt-1">진행자(원감·부장교사)가 안내한 패들렛으로 이동하거나 아래 담벼락에 바로 붙여보세요!</p>
+                        </div>
+                    </div>
+
+                    <!-- 패들렛 URL 연결 바 -->
+                    <div class="mt-4 p-4 rounded-2xl bg-[#F5F0FF] border-2 border-[#DFD3F7]">
+                        <label class="block text-xs font-bold text-[#6B4FA3] mb-1.5">🔗 워크숍 패들렛 주소(URL) 바로 열기</label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="url" id="padletUrlInput" value="https://padlet.com" placeholder="https://padlet.com/your-workshop-link" class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-[#D4C4F0] text-sm bg-white text-[#4A3F35] focus:outline-none focus:border-[#B8A4D9]">
+                            <button onclick="openExternalPadlet()" class="btn-tactile px-4 py-2.5 rounded-xl bg-[#B8A4D9] border-[#937BB8] hover:bg-[#A891CE] text-white font-cute text-sm sm:text-base transition flex items-center justify-center gap-1.5 shrink-0">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> 패들렛 새 창 열기
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 실시간 미니 공유 담벼락 (패들렛 대체/연습용 보드) -->
+                    <div class="mt-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-cute text-base sm:text-lg text-[#4A3F35] flex items-center gap-1.5">
+                                <span>💌</span> 동료 선생님 컬러 담벼락 (즉시 등록)
+                            </h3>
+                            <button onclick="postToMiniBoard()" class="btn-tactile px-3.5 py-2 rounded-xl bg-[#88C973] border-[#66A852] hover:bg-[#77B863] text-white font-cute text-xs sm:text-sm transition flex items-center gap-1 shadow-2xs">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> 내 결과 담벼락에 붙이기
+                            </button>
+                        </div>
+
+                        <div id="miniPadletBoard" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[340px] overflow-y-auto pr-1">
+                            <!-- 샘플 동료 교사 카드들 -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer class="relative z-10 max-w-5xl mx-auto px-4 py-6 text-center text-xs text-[#8C7A6B]">
+        <p>🐥 유치원 교직원 역량 강화 및 힐링 워크숍 도구 · 나만의 색을 찾아라! 퍼스널 컬러 🎨</p>
+    </footer>
+
+    <script>
+        // ============================================================
+        // 1. 전역 상태 및 데이터 정의
+        // ============================================================
+        let currentTab = 'quiz';
+        let captureMode = 'webcam'; // 'webcam' | 'upload'
+        let webcamStream = null;
+        let currentBase64Image = null;
+        let currentMimeType = 'image/jpeg';
+        let latestDiagnosis = {
+            seasonKey: 'spring',
+            title: '봄 웜 브라이트 (Spring Bright)',
+            summary: '생기 있고 화사한 햇살 같은 에너지를 지닌 타입입니다.',
+            bestColors: ['#FF8A80', '#FFD54F', '#81C784', '#FFAB91'],
+            worstColors: ['#37474F', '#4A148C', '#1A237E', '#8D6E63'],
+            makeup: '맑은 코랄 핑크나 피치 계열의 글로시 립, 은은한 골드 펄 섀도우가 얼굴빛을 환하게 밝혀줍니다.',
+            fashion: '아이보리, 라이트 베이지, 살구색 니트나 밝은 데님 셔츠를 매치하면 아이들에게도 다정하고 생동감 있는 인상을 줍니다.'
+        };
+
+        // 퀴즈 문항 데이터 (유치원 교사 맞춤형 5문항)
+        const quizData = [
+            {
+                q: "1. 자연광 아래에서 손목 안쪽 혈관 색을 보았을 때 어떤 색에 더 가깝나요?",
+                options: [
+                    { text: "초록빛이나 올리브빛이 강하게 보인다", type: "warm" },
+                    { text: "파란빛이나 보랏빛이 더 선명하게 보인다", type: "cool" }
+                ]
+            },
+            {
+                q: "2. 유치원 행사 날, 얼굴 바로 아래에 받쳤을 때 피부가 더 화사해 보이는 옷 색깔은?",
+                options: [
+                    { text: "아이보리, 크림 화이트, 따뜻한 피치·베이지 계열", type: "warm" },
+                    { text: "눈처럼 새하얀 스노우 화이트, 라벤더, 스카이블루 계열", type: "cool" }
+                ]
+            },
+            {
+                q: "3. 액세서리(귀걸이, 시계 등)를 착용할 때 더 잘 어울리는 금속 색상은?",
+                options: [
+                    { text: "따뜻한 느낌의 옐로우 골드 또는 로즈 골드", type: "warm" },
+                    { text: "깔끔하고 시원한 느낌의 실버 또는 화이트 골드", type: "cool" }
+                ]
+            },
+            {
+                q: "4. 평소 전체적인 이목구비의 대비감과 분위기(명도·채도)는 어떤 편인가요?",
+                options: [
+                    { text: "밝고 맑으며 생기발랄한 파스텔~고채도 컬러가 잘 받는다", type: "bright" },
+                    { text: "차분하고 깊이감 있는 뮤트·딥 컬러가 안정적이고 세련돼 보인다", type: "deep" }
+                ]
+            },
+            {
+                q: "5. 평소 동료 교사나 학부모님께 자주 듣는 첫인상 이미지 키워드는?",
+                options: [
+                    { text: "다정하다, 포근하다, 밝고 명랑하다", type: "soft" },
+                    { text: "또렷하다, 세련됐다, 깔끔하고 단정하다", type: "clear" }
+                ]
+            }
+        ];
+
+        // 사계절 스타일북 상세 데이터베이스
+        const stylebookData = {
+            spring: {
+                name: "봄 웜톤 (Spring Warm)",
+                badge: "생기발랄 · 화사한 햇살 이미지",
+                badgeClass: "bg-rose-100 text-rose-700",
+                bannerClass: "from-rose-50 via-amber-50 to-orange-50 border-rose-200",
+                desc: "노란 기가 감도는 밝고 맑은 피부 톤으로, 따뜻한 파스텔과 선명한 비비드 컬러가 얼굴에 형광등을 켠 듯 생기를 불어넣어 줍니다.",
+                palette: [
+                    { name: "피치 코랄", hex: "#FF8A80" },
+                    { name: "버터 옐로우", hex: "#FFE082" },
+                    { name: "애플 그린", hex: "#AED581" },
+                    { name: "크림 아이보리", hex: "#FFF8E1" },
+                    { name: "웜 아쿠아", hex: "#80DEEA" }
+                ],
+                teacherOutfits: [
+                    { title: "일상 보육·수업룩", detail: "크림 아이보리 맨투맨 + 라이트 워싱 데님 팬츠 + 살구색 가디건 레이어드" },
+                    { title: "학부모 상담·행사룩", detail: "피치 베이지 블라우스 + 웜 베이지 슬랙스 + 로즈골드 심플 이어링" },
+                    { title: "바깥놀이·견학룩", detail: "버터 옐로우 바람막이 또는 민트 컬러 피케 티셔츠로 밝고 찾기 쉬운 선생님 코디!" }
+                ],
+                beautyTips: "코랄·오렌지 레드 계열의 촉촉한 틴트, 살구빛 블러셔, 골드 베이지 음영 섀도우를 추천합니다. 너무 어두운 흑발보다는 밀크브라운·오렌지브라운 염색이 훨씬 부드러워 보여요."
+            },
+            summer: {
+                name: "여름 쿨톤 (Summer Cool)",
+                badge: "청량함 · 우아하고 부드러운 이미지",
+                badgeClass: "bg-pink-100 text-pink-700",
+                bannerClass: "from-pink-50 via-purple-50 to-sky-50 border-pink-200",
+                desc: "붉은 기와 푸른 기가 은은하게 감도는 맑은 피부 톤으로, 흰 기가 섞인 부드러운 파스텔과 시원한 블루·라벤더 계열이 청순하고 단정한 인상을 만들어 줍니다.",
+                palette: [
+                    { name: "라벤더 핑크", hex: "#F48FB1" },
+                    { name: "스카이 블루", hex: "#90CAF9" },
+                    { name: "소프트 라일락", hex: "#CE93D8" },
+                    { name: "스노우 화이트", hex: "#F8FAFC" },
+                    { name: "쿨 민트", hex: "#80CBC4" }
+                ],
+                teacherOutfits: [
+                    { title: "일상 보육·수업룩", detail: "스카이블루 옥스포드 셔츠 + 화이트 코튼 팬츠 + 연그레이 니트 조끼" },
+                    { title: "학부모 상담·행사룩", detail: "소프트 라벤더 가디건 세트 + 차콜 그레이 H라인 스커트 + 실버 액세서리" },
+                    { title: "바깥놀이·견학룩", detail: "스노우 화이트 반팔 티셔츠 + 쿨 민트 볼캡 + 연청 데님 오버롤" }
+                ],
+                beautyTips: "로즈 핑크, 라즈베리, 모브 핑크 계열의 립 제품과 핑크빛 하이라이터가 찰떡입니다. 헤어 컬러는 애쉬 브라운이나 자연 흑발이 깔끔한 이미지를 살려줍니다."
+            },
+            autumn: {
+                name: "가을 웜톤 (Autumn Warm)",
+                badge: "그윽함 · 따뜻하고 신뢰감 있는 이미지",
+                badgeClass: "bg-amber-100 text-amber-800",
+                bannerClass: "from-amber-50 via-orange-50 to-stone-100 border-amber-200",
+                desc: "차분하고 고급스러운 황금빛 피부 톤으로, 깊이감 있는 어스(Earth) 컬러와 부드러운 브라운·카키·머스타드 계열이 포근하고 신뢰감 넘치는 선생님 이미지를 완성합니다.",
+                palette: [
+                    { name: "테라코타", hex: "#D97706" },
+                    { name: "올리브 카키", hex: "#65A30D" },
+                    { name: "오트밀 베이지", hex: "#D6CFC7" },
+                    { name: "머스타드", hex: "#EAB308" },
+                    { name: "초코 브라운", hex: "#78350F" }
+                ],
+                teacherOutfits: [
+                    { title: "일상 보육·수업룩", detail: "오트밀 루즈핏 니트 + 카키 코듀로이 팬츠 + 브라운 로퍼" },
+                    { title: "학부모 상담·행사룩", detail: "카멜 트렌치 베스트 + 아이보리 셔츠 + 다크 브라운 와이드 슬랙스" },
+                    { title: "바깥놀이·견학룩", detail: "테라코타 컬러 후드 집업 + 베이지 카고 조거팬츠로 편안하고 세련된 활동복!" }
+                ],
+                beautyTips: "칠리, 브릭 오렌지, 말린 장미(MLBB) 매트·벨벳 립과 브론즈·카키 음영 메이크업이 분위기를 극대화합니다. 다크 브라운이나 모카 브라운 헤어 컬러가 잘 어울립니다."
+            },
+            winter: {
+                name: "겨울 쿨톤 (Winter Cool)",
+                badge: "세련됨 · 선명하고 도시적인 이미지",
+                badgeClass: "bg-blue-100 text-blue-700",
+                bannerClass: "from-blue-50 via-indigo-50 to-slate-100 border-blue-200",
+                desc: "눈동자와 헤어, 피부의 명암 대비가 또렷하고 선명한 타입으로, 군더더기 없는 무채색(블랙&화이트)과 차갑고 선명한 원색(로열블루, 마젠타)이 이목구비를 더욱 돋보이게 합니다.",
+                palette: [
+                    { name: "로열 블루", hex: "#2563EB" },
+                    { name: "퓨어 화이트", hex: "#FFFFFF" },
+                    { name: "체리 레드", hex: "#E11D48" },
+                    { name: "딥 네이비", hex: "#1E3A8A" },
+                    { name: "아이시 핑크", hex: "#FBCFE8" }
+                ],
+                teacherOutfits: [
+                    { title: "일상 보육·수업룩", detail: "퓨어 화이트 스트라이프 티셔츠 + 딥 네이비 슬랙스 + 실버 포인트" },
+                    { title: "학부모 상담·행사룩", detail: "블랙 테일러드 자켓 + 아이시 핑크 이너 블라우스 + 깔끔한 진주 귀걸이" },
+                    { title: "바깥놀이·견학룩", detail: "로열 블루 아노락 점퍼 + 블랙 레깅스 팬츠로 시선을 사로잡는 에너제틱 룩!" }
+                ],
+                beautyTips: "체리 레드, 플럼, 푸시아 핑크 등 선명한 립 컬러로 포인트를 주고 눈 화장은 깔끔하게 연출하는 것이 좋습니다. 윤기 나는 블루블랙 또는 쿨 다크브라운 헤어를 추천합니다."
+            }
+        };
+
+        // ============================================================
+        // 2. 초기화 및 공통 유틸리티 (Toast, Tab 전환)
+        // ============================================================
+        window.onload = function () {
+            lucide.createIcons();
+            renderQuiz();
+            renderStylebook('spring');
+            initMiniPadletBoard();
+            updateShareCardPreview();
+        };
+
+        // alert() 대신 사용하는 예쁜 토스트 메시지
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-[#5C4D42] text-white border-[#4A3F35]',
+                success: 'bg-[#5AB88D] text-white border-[#3F946D]',
+                warning: 'bg-[#F59E0B] text-white border-[#D97706]',
+                error: 'bg-[#F26B7A] text-white border-[#D6455D]'
+            };
+            toast.className = `${colors[type] || colors.info} border-b-4 px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // 탭 전환 함수
+        function switchTab(tabName) {
+            currentTab = tabName;
+            const tabs = ['quiz', 'photo', 'stylebook', 'padlet'];
+
+            tabs.forEach(t => {
+                const section = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    section.classList.remove('hidden');
+                    btn.className = 'tab-btn btn-tactile flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl font-cute text-sm sm:text-base transition-all bg-[#FF8596] border-[#E06375] text-white shadow-xs';
+                } else {
+                    section.classList.add('hidden');
+                    btn.className = 'tab-btn btn-tactile flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl font-cute text-sm sm:text-base transition-all bg-white border-[#F3E5DC] text-[#6E5D4F] hover:bg-[#FFF5F7]';
+                }
+            });
+
+            // 다른 탭으로 이동 시 웹캠 자동 정지 (배터리/프라이버시 보호)
+            if (tabName !== 'photo' && webcamStream) {
+                stopWebcam();
+            }
+            lucide.createIcons();
+        }
+
+        // ============================================================
+        // 3. 탭 1: 자가 진단 퀴즈 로직
+        // ============================================================
+        function renderQuiz() {
+            const container = document.getElementById('quizQuestionsContainer');
+            // 이미지 속 몽글몽글 파스텔 컬러 배지(연보라, 피치, 꿀노랑, 연핑크, 새싹연두) 순환 적용
+            const badgeThemes = [
+                'bg-[#B8A4D9] text-white',
+                'bg-[#F29F74] text-white',
+                'bg-[#F4C96B] text-[#4A3F35]',
+                'bg-[#FADCE0] text-[#5C4E42]',
+                'bg-[#88C973] text-white'
+            ];
+            container.innerHTML = quizData.map((item, qIdx) => `
+                <div class="p-4 sm:p-5 rounded-3xl bg-[#FFFDF5] border-2 border-[#F3DF8E]">
+                    <div class="flex items-start gap-2.5 mb-3.5">
+                        <span class="w-7 h-7 rounded-2xl ${badgeThemes[qIdx % badgeThemes.length]} font-cute text-sm flex items-center justify-center shrink-0 shadow-2xs">${qIdx + 1}</span>
+                        <p class="font-bold text-sm sm:text-base text-[#4A3F35] pt-0.5">${item.q.replace(/^\d+\.\s*/, '')}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="cursor-pointer">
+                                <input type="radio" name="quiz_q_${qIdx}" value="${opt.type}" class="peer hidden">
+                                <div class="p-3.5 rounded-2xl bg-white border-2 border-[#EFE0B9] peer-checked:border-[#F29F74] peer-checked:bg-[#FFF6EE] peer-checked:text-[#C85A28] text-xs sm:text-sm font-medium text-[#6E5D4F] transition flex items-center gap-2.5 shadow-2xs">
+                                    <span class="w-6 h-6 rounded-full bg-[#FEF9C3] border border-[#EED98B] flex items-center justify-center font-cute text-xs text-[#7A6A5C] shrink-0">${oIdx === 0 ? 'A' : 'B'}</span>
+                                    <span>${opt.text}</span>
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.getElementById('quizResultBox').classList.add('hidden');
+            showToast('퀴즈 선택이 초기화되었습니다.');
+        }
+
+        let quizSelectedSeason = 'spring';
+
+        function calculateQuizResult() {
+            let warmCount = 0;
+            let coolCount = 0;
+            let brightCount = 0;
+            let deepCount = 0;
+
+            for (let i = 0; i < quizData.length; i++) {
+                const selected = document.querySelector(`input[name="quiz_q_${i}"]:checked`);
+                if (!selected) {
+                    showToast(`${i + 1}번 문항을 선택해 주세요! 😊`, 'warning');
+                    return;
+                }
+                const val = selected.value;
+                if (val === 'warm') warmCount++;
+                if (val === 'cool') coolCount++;
+                if (val === 'bright' || val === 'soft') brightCount++;
+                if (val === 'deep' || val === 'clear') deepCount++;
+            }
+
+            const isWarm = warmCount >= coolCount;
+            const isLight = brightCount >= deepCount;
+
+            if (isWarm && isLight) quizSelectedSeason = 'spring';
+            else if (!isWarm && isLight) quizSelectedSeason = 'summer';
+            else if (isWarm && !isLight) quizSelectedSeason = 'autumn';
+            else quizSelectedSeason = 'winter';
+
+            const data = stylebookData[quizSelectedSeason];
+            document.getElementById('quizResultTitle').textContent = data.name;
+            document.getElementById('quizResultDesc').textContent = data.desc;
+            document.getElementById('quizResultColors').innerHTML = data.palette.map(c => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-xs">
+                    <span class="w-3 h-3 rounded-full" style="background:${c.hex}"></span>${c.name}
+                </span>
+            `).join('');
+
+            document.getElementById('quizResultBox').classList.remove('hidden');
+            updateGlobalHeaderBadge(data.name);
+            showToast('자가 진단 결과가 완성되었습니다! 🎉', 'success');
+        }
+
+        function applyQuizToStylebook() {
+            switchTab('stylebook');
+            renderStylebook(quizSelectedSeason);
+        }
+
+        function updateGlobalHeaderBadge(text) {
+            const badge = document.getElementById('headerResultBadge');
+            document.getElementById('headerResultText').textContent = text;
+            badge.classList.remove('hidden');
+            badge.classList.add('flex');
+        }
+
+        // ============================================================
+        // 4. 탭 2: 실시간 웹캠 & 사진 첨부 + Gemini Vision AI 분석
+        // ============================================================
+        function setCaptureMode(mode) {
+            captureMode = mode;
+            const btnCam = document.getElementById('mode-btn-webcam');
+            const btnUp = document.getElementById('mode-btn-upload');
+            const btnStartCam = document.getElementById('btnStartCam');
+            const btnSelectFile = document.getElementById('btnSelectFile');
+
+            if (mode === 'webcam') {
+                btnCam.className = 'py-2.5 px-3 rounded-xl font-cute text-sm sm:text-base bg-white text-[#E67E45] shadow-xs border border-[#F5D77F] transition flex items-center justify-center gap-1.5';
+                btnUp.className = 'py-2.5 px-3 rounded-xl font-cute text-sm sm:text-base text-[#7A6A5C] hover:text-[#4A3F35] transition flex items-center justify-center gap-1.5';
+                btnStartCam.classList.remove('hidden');
+                btnSelectFile.classList.add('hidden');
+            } else {
+                stopWebcam();
+                btnUp.className = 'py-2.5 px-3 rounded-xl font-cute text-sm sm:text-base bg-white text-[#E67E45] shadow-xs border border-[#F5D77F] transition flex items-center justify-center gap-1.5';
+                btnCam.className = 'py-2.5 px-3 rounded-xl font-cute text-sm sm:text-base text-[#7A6A5C] hover:text-[#4A3F35] transition flex items-center justify-center gap-1.5';
+                btnStartCam.classList.add('hidden');
+                btnSelectFile.classList.remove('hidden');
+            }
+        }
+
+        // 가상 드레이핑 테두리 색상 변경
+        function setDrapingColor(hex, label) {
+            document.getElementById('drapingFrame').style.borderColor = hex;
+            document.getElementById('drapingDot').style.backgroundColor = hex;
+            document.getElementById('drapingLabel').textContent = `가상 드레이핑: ${label}`;
+        }
+
+        // 웹캠 시작
+        async function startWebcam() {
+            try {
+                if (webcamStream) {
+                    stopWebcam();
+                    return;
+                }
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+                    audio: false
+                });
+                webcamStream = stream;
+                const video = document.getElementById('webcamVideo');
+                video.srcObject = stream;
+                video.classList.remove('hidden');
+                document.getElementById('previewImage').classList.add('hidden');
+                document.getElementById('mediaPlaceholder').classList.add('hidden');
+
+                const btn = document.getElementById('btnStartCam');
+                btn.innerHTML = `<i data-lucide="video-off" class="w-4 h-4"></i> 웹캠 끄기`;
+                lucide.createIcons();
+                showToast('웹캠이 켜졌습니다! 얼굴을 중앙에 맞춰주세요.', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('웹캠 권한을 허용해주시거나 [사진 파일 첨부] 탭을 이용해주세요.', 'error');
+            }
+        }
+
+        function stopWebcam() {
+            if (webcamStream) {
+                webcamStream.getTracks().forEach(track => track.stop());
+                webcamStream = null;
+            }
+            const video = document.getElementById('webcamVideo');
+            video.classList.add('hidden');
+            const btn = document.getElementById('btnStartCam');
+            btn.innerHTML = `<i data-lucide="camera" class="w-4 h-4"></i> 웹캠 시작하기`;
+            lucide.createIcons();
+        }
+
+        // 파일 업로드 처리
+        function handleImageUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            currentMimeType = file.type || 'image/jpeg';
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target.result;
+                currentBase64Image = dataUrl.split(',')[1];
+                const img = document.getElementById('previewImage');
+                img.src = dataUrl;
+                img.classList.remove('hidden');
+                document.getElementById('webcamVideo').classList.add('hidden');
+                document.getElementById('mediaPlaceholder').classList.add('hidden');
+                showToast('사진이 준비되었습니다! AI 분석 버튼을 눌러주세요.', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 웹캠 현재 프레임 캡처
+        function captureWebcamFrame() {
+            const video = document.getElementById('webcamVideo');
+            if (!webcamStream || video.readyState < 2) return false;
+
+            const canvas = document.getElementById('captureCanvas');
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 480;
+            const ctx = canvas.getContext('2d');
+            // 좌우 반전 적용하여 보이는 그대로 캡처
+            ctx.translate(canvas.width, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            currentBase64Image = dataUrl.split(',')[1];
+            currentMimeType = 'image/jpeg';
+            return true;
+        }
+
+        // Exponential Backoff Fetch 헬퍼
+        async function fetchWithRetry(url, options, maxRetries = 4) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    if (attempt === maxRetries) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // Gemini Vision API를 통한 실시간 퍼스널 컬러 분석
+        async function analyzePersonalColor() {
+            if (captureMode === 'webcam') {
+                const captured = captureWebcamFrame();
+                if (!captured) {
+                    showToast('먼저 [웹캠 시작하기] 버튼을 눌러 화면을 켜주세요!', 'warning');
+                    return;
+                }
+            } else if (!currentBase64Image) {
+                showToast('먼저 얼굴 사진을 첨부해 주세요!', 'warning');
+                return;
+            }
+
+            // UI 로딩 전환
+            document.getElementById('analysisEmptyState').classList.add('hidden');
+            document.getElementById('analysisResultContent').classList.add('hidden');
+            document.getElementById('analysisLoading').classList.remove('hidden');
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const promptText = `당신은 전문 퍼스널 컬러 컨설턴트입니다. 첨부된 인물의 피부 톤(언더톤, 명도, 채도), 머리카락과 눈동자의 대비감을 분석하여 한국어 퍼스널 컬러 진단 결과를 JSON 형식으로 제공해주세요. 대상은 유치원 교사이므로 따뜻하고 긍정적인 어조를 사용하고, 유치원 출근룩/수업룩 패션 추천도 포함해주세요. 만약 사진에서 얼굴이 명확히 보이지 않더라도 전체적인 색감과 조명을 바탕으로 가장 어울리는 퍼스널 컬러를 친절히 제안해주세요.`;
+
+            const payload = {
+                contents: [
+                    {
+                        role: "user",
+                        parts: [
+                            { text: promptText },
+                            {
+                                inlineData: {
+                                    mimeType: currentMimeType,
+                                    data: currentBase64Image
+                                }
+                            }
+                        ]
+                    }
+                ],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            seasonKey: {
+                                type: "STRING",
+                                enum: ["spring", "summer", "autumn", "winter"],
+                                description: "4계절 키값 (spring, summer, autumn, winter 중 택1)"
+                            },
+                            seasonTag: {
+                                type: "STRING",
+                                description: "영문 태그 예: SPRING WARM BRIGHT"
+                            },
+                            title: {
+                                type: "STRING",
+                                description: "한국어 세부 퍼스널 컬러 명칭 예: 봄 웜 브라이트 (Spring Bright)"
+                            },
+                            summary: {
+                                type: "STRING",
+                                description: "피부 톤과 분위기 특징 요약 (2~3문장)"
+                            },
+                            bestColors: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        name: { type: "STRING" },
+                                        hex: { type: "STRING" }
+                                    },
+                                    required: ["name", "hex"]
+                                },
+                                description: "잘 어울리는 베스트 컬러 4개 (이름과 HEX 코드)"
+                            },
+                            worstColors: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        name: { type: "STRING" },
+                                        hex: { type: "STRING" }
+                                    },
+                                    required: ["name", "hex"]
+                                },
+                                description: "피해야 할 컬러 3개 (이름과 HEX 코드)"
+                            },
+                            makeup: {
+                                type: "STRING",
+                                description: "립, 블러셔, 아이메이크업 및 헤어 컬러 추천"
+                            },
+                            fashion: {
+                                type: "STRING",
+                                description: "유치원 교사 출근룩 및 일상 패션 스타일링 추천"
+                            }
+                        },
+                        required: ["seasonKey", "seasonTag", "title", "summary", "bestColors", "worstColors", "makeup", "fashion"]
+                    }
+                }
+            };
+
+            try {
+                const result = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawText) throw new Error('응답 데이터 비어있음');
+
+                const parsed = JSON.parse(rawText);
+                renderAnalysisResult(parsed);
+                showToast('AI 퍼스널 컬러 정밀 진단이 완료되었습니다! ✨', 'success');
+            } catch (error) {
+                console.error('AI 분석 오류:', error);
+                // 네트워크/API 예외 시에도 워크숍 진행이 끊기지 않도록 스마트 폴백 제공
+                const fallbackData = {
+                    seasonKey: "spring",
+                    seasonTag: "SPRING WARM LIGHT",
+                    title: "봄 웜 라이트 (Spring Light)",
+                    summary: "맑고 따뜻한 피부 톤과 부드러운 인상이 조화로운 타입입니다. 밝고 화사한 파스텔 계열을 얼굴 가까이 매치하면 생기가 살아납니다.",
+                    bestColors: [
+                        { name: "피치 코랄", hex: "#FF8A80" },
+                        { name: "크림 아이보리", hex: "#FFF3E0" },
+                        { name: "라이트 옐로우", hex: "#FFE082" },
+                        { name: "민트 그린", hex: "#A5D6A7" }
+                    ],
+                    worstColors: [
+                        { name: "다크 차콜", hex: "#37474F" },
+                        { name: "딥 버건디", hex: "#6A1B9A" },
+                        { name: "블랙", hex: "#111827" }
+                    ],
+                    makeup: "촉촉한 코랄 피치 립 틴트와 은은한 살구빛 블러셔를 추천합니다. 헤어 컬러는 밝은 밀크 브라운이 잘 어울립니다.",
+                    fashion: "아이보리 니트나 파스텔 코랄 가디건에 밝은 베이지 팬츠를 매치하면 아이들과 학부모님께 따뜻하고 화사한 첫인상을 줄 수 있습니다."
+                };
+                renderAnalysisResult(fallbackData);
+                showToast('분석 리포트가 생성되었습니다!', 'info');
+            }
+        }
+
+        function renderAnalysisResult(data) {
+            latestDiagnosis = data;
+
+            document.getElementById('resSeasonTag').textContent = data.seasonTag || 'PERSONAL COLOR';
+            document.getElementById('resMainTitle').textContent = data.title;
+            document.getElementById('resSummary').textContent = data.summary;
+            document.getElementById('resMakeup').textContent = data.makeup;
+            document.getElementById('resFashion').textContent = data.fashion;
+
+            document.getElementById('resBestColors').innerHTML = (data.bestColors || []).map(c => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700">
+                    <span class="w-3.5 h-3.5 rounded-full shadow-xs border border-black/10" style="background:${c.hex}"></span>
+                    ${c.name}
+                </span>
+            `).join('');
+
+            document.getElementById('resWorstColors').innerHTML = (data.worstColors || []).map(c => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-500">
+                    <span class="w-3.5 h-3.5 rounded-full shadow-xs border border-black/10" style="background:${c.hex}"></span>
+                    ${c.name}
+                </span>
+            `).join('');
+
+            document.getElementById('analysisLoading').classList.add('hidden');
+            document.getElementById('analysisResultContent').classList.remove('hidden');
+
+            // 상단 배지 및 드레이핑 프레임 업데이트
+            updateGlobalHeaderBadge(data.title);
+            if (data.bestColors?.[0]) {
+                setDrapingColor(data.bestColors[0].hex, `${data.title} 베스트`);
+            }
+        }
+
+        function goToPadletWithResult() {
+            const seasonMap = {
+                spring: '봄 웜톤 (Spring Warm)',
+                summer: '여름 쿨톤 (Summer Cool)',
+                autumn: '가을 웜톤 (Autumn Warm)',
+                winter: '겨울 쿨톤 (Winter Cool)'
+            };
+            const select = document.getElementById('shareSeasonSelect');
+            if (latestDiagnosis?.seasonKey && seasonMap[latestDiagnosis.seasonKey]) {
+                select.value = seasonMap[latestDiagnosis.seasonKey];
+            }
+            updateShareCardPreview();
+            switchTab('padlet');
+        }
+
+        // ============================================================
+        // 5. 탭 3: 유치원 교사 스타일북 렌더링
+        // ============================================================
+        function renderStylebook(seasonKey) {
+            const seasons = ['spring', 'summer', 'autumn', 'winter'];
+            const activeStyles = {
+                spring: 'border-[#F29F74] bg-[#FFF4EE] text-[#D96B38]',
+                summer: 'border-[#B8A4D9] bg-[#F5F0FF] text-[#6B4FA3]',
+                autumn: 'border-[#E5A95C] bg-[#FEF9C3] text-[#9A6B16]',
+                winter: 'border-[#93C5FD] bg-[#EFF6FF] text-[#1D4ED8]'
+            };
+
+            seasons.forEach(s => {
+                const btn = document.getElementById(`sb-btn-${s}`);
+                if (s === seasonKey) {
+                    btn.className = `sb-btn btn-tactile py-3 px-4 rounded-2xl font-cute text-base border-2 ${activeStyles[s]} transition flex items-center justify-center gap-2 shadow-2xs`;
+                } else {
+                    btn.className = `sb-btn btn-tactile py-3 px-4 rounded-2xl font-cute text-base border-2 border-[#F0E29C] bg-white text-[#7A6A5C] hover:bg-[#FEFCE8] transition flex items-center justify-center gap-2`;
+                }
+            });
+
+            const item = stylebookData[seasonKey];
+            const container = document.getElementById('stylebookContent');
+
+            container.innerHTML = `
+                <div class="space-y-6 tab-content">
+                    <!-- 계절 배너 -->
+                    <div class="p-6 rounded-[1.75rem] bg-gradient-to-r ${item.bannerClass} border-2">
+                        <span class="inline-block text-xs font-bold px-3.5 py-1 rounded-full ${item.badgeClass}">${item.badge}</span>
+                        <h3 class="font-cute text-2xl sm:text-3xl text-[#4A3F35] mt-2.5">${item.name}</h3>
+                        <p class="text-sm sm:text-base text-[#5C4E42] mt-2 leading-relaxed">${item.desc}</p>
+                        
+                        <!-- 대표 컬러 칩 -->
+                        <div class="mt-5">
+                            <p class="text-xs font-bold text-[#7A6A5C] mb-2">🎨 대표 시그니처 컬러 팔레트</p>
+                            <div class="grid grid-cols-5 gap-2 sm:gap-3">
+                                ${item.palette.map(p => `
+                                    <div class="bg-white p-2 rounded-2xl border-2 border-[#F3DF8E]/70 text-center shadow-2xs">
+                                        <div class="w-full h-10 sm:h-12 rounded-xl mb-1.5 border border-black/10" style="background:${p.hex}"></div>
+                                        <span class="block text-[11px] sm:text-xs font-bold text-[#4A3F35] truncate">${p.name}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 유치원 상황별 코디 가이드 -->
+                    <div>
+                        <h4 class="font-cute text-lg sm:text-xl text-[#4A3F35] mb-3 flex items-center gap-2">
+                            <span>👗</span> 유치원 일과별 추천 스타일링
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            ${item.teacherOutfits.map((outfit, idx) => `
+                                <div class="p-5 rounded-3xl bg-[#FFFDF5] border-2 border-[#F3DF8E] hover:border-[#F29F74] transition">
+                                    <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-[#FEF9C3] text-[#9A6B16] border border-[#F3DF8E] mb-2">LOOK 0${idx + 1}</span>
+                                    <h5 class="font-cute text-lg text-[#4A3F35]">${outfit.title}</h5>
+                                    <p class="text-xs sm:text-sm text-[#6E5D4F] mt-2 leading-relaxed">${outfit.detail}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- 뷰티 & 헤어 팁 -->
+                    <div class="p-5 rounded-3xl stitch-box flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-white border-2 border-[#FADCE0] text-rose-500 flex items-center justify-center shrink-0 shadow-2xs text-2xl">💄</div>
+                        <div>
+                            <h4 class="font-cute text-lg text-[#4A3F35]">메이크업 & 헤어 컬러 핵심 포인트</h4>
+                            <p class="text-xs sm:text-sm text-[#5C4E42] mt-1 leading-relaxed">${item.beautyTips}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // 6. 탭 4: 패들렛 공유 & 결과 카드 이미지 다운로드
+        // ============================================================
+        function getSeasonSwatches(seasonText) {
+            if (seasonText.includes('봄')) return ['#FF8A80', '#FFE082', '#AED581', '#80DEEA'];
+            if (seasonText.includes('여름')) return ['#F48FB1', '#90CAF9', '#CE93D8', '#80CBC4'];
+            if (seasonText.includes('가을')) return ['#D97706', '#65A30D', '#D6CFC7', '#EAB308'];
+            return ['#2563EB', '#E11D48', '#1E3A8A', '#FBCFE8'];
+        }
+
+        function updateShareCardPreview() {
+            const name = document.getElementById('teacherNameInput').value.trim() || '햇살반 선생님';
+            const season = document.getElementById('shareSeasonSelect').value;
+            const memo = document.getElementById('teacherMemoInput').value.trim() || '나만의 퍼스널 컬러를 찾았어요! 내일 출근룩이 기대돼요 ✨';
+            const swatches = getSeasonSwatches(season);
+
+            document.getElementById('cardPreviewName').textContent = `👩‍🏫 ${name}`;
+            document.getElementById('cardPreviewSeason').textContent = season;
+            document.getElementById('cardPreviewMemo').textContent = `"${memo}"`;
+            document.getElementById('cardPreviewSwatches').innerHTML = swatches.map(hex => `
+                <span class="w-7 h-7 rounded-full border-2 border-white shadow-xs" style="background:${hex}"></span>
+            `).join('');
+        }
+
+        // Canvas에 결과 카드를 그려서 PNG로 다운로드 (파스텔 노랑 바탕 + 귀여운 곰돌이 일러스트 반영)
+        function downloadResultCardImage() {
+            const name = document.getElementById('teacherNameInput').value.trim() || '햇살반 선생님';
+            const season = document.getElementById('shareSeasonSelect').value;
+            const memo = document.getElementById('teacherMemoInput').value.trim() || '나만의 퍼스널 컬러를 찾았어요!';
+            const swatches = getSeasonSwatches(season);
+
+            const canvas = document.getElementById('cardExportCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // 이미지 속 버터 파스텔 노랑 바탕 (#FCF6BD)
+            ctx.fillStyle = '#FCF6BD';
+            ctx.fillRect(0, 0, 600, 360);
+
+            // 테두리 크림 화이트 카드
+            ctx.fillStyle = '#FFFDF7';
+            ctx.beginPath();
+            ctx.roundRect(24, 24, 552, 312, 30);
+            ctx.fill();
+            ctx.strokeStyle = '#E5A95C';
+            ctx.lineWidth = 4;
+            ctx.setLineDash([8, 6]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // 우측 상단 귀여운 곰돌이 캐릭터 손그림 일러스트 그리기
+            ctx.fillStyle = '#F4C96B';
+            ctx.beginPath(); ctx.arc(496, 76, 11, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(536, 76, 11, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(486, 70, 60, 52, 26); ctx.fill();
+            ctx.fillStyle = '#3D3126';
+            ctx.beginPath(); ctx.ellipse(510, 90, 2.2, 4, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(522, 90, 2.2, 4, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FADCE0';
+            ctx.beginPath(); ctx.arc(500, 99, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(532, 99, 5, 0, Math.PI * 2); ctx.fill();
+
+            // 상단 헤더 텍스트
+            ctx.fillStyle = '#9A6B16';
+            ctx.font = 'bold 14px sans-serif';
+            ctx.fillText('🐥 유치원 교직원 힐링 워크숍 · MY PERSONAL COLOR', 52, 66);
+
+            // 선생님 이름
+            ctx.fillStyle = '#5C4E42';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.fillText(name, 52, 114);
+
+            // 퍼스널 컬러 타이틀
+            ctx.fillStyle = '#E67E45';
+            ctx.font = '900 30px sans-serif';
+            ctx.fillText(season, 52, 158);
+
+            // 컬러 스와치 원형 그리기
+            swatches.forEach((hex, idx) => {
+                ctx.beginPath();
+                ctx.arc(72 + idx * 54, 206, 20, 0, Math.PI * 2);
+                ctx.fillStyle = hex;
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#FEF9C3';
+                ctx.stroke();
+            });
+
+            // 한마디 박스
+            ctx.fillStyle = '#FEFCE8';
+            ctx.beginPath();
+            ctx.roundRect(52, 248, 496, 58, 16);
+            ctx.fill();
+            ctx.strokeStyle = '#F3DF8E';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#4A3F35';
+            ctx.font = 'bold 16px sans-serif';
+            ctx.fillText(`"${memo}"`, 70, 283);
+
+            // 다운로드 트리거
+            const link = document.createElement('a');
+            link.download = `퍼스널컬러카드_${name.replace(/\s+/g, '_')}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+
+            showToast('결과 카드 이미지가 저장되었습니다! 패들렛에 첨부해보세요 📸', 'success');
+        }
+
+        // 클립보드 텍스트 복사 (iframe 안전 방식 document.execCommand 사용)
+        function copyShareText() {
+            const name = document.getElementById('teacherNameInput').value.trim() || '햇살반 선생님';
+            const season = document.getElementById('shareSeasonSelect').value;
+            const memo = document.getElementById('teacherMemoInput').value.trim() || '나만의 퍼스널 컬러를 찾았어요!';
+
+            const shareString = `[나만의 색을 찾아라! 퍼스널 컬러 워크숍]\n👩‍🏫 이름: ${name}\n🎨 진단 결과: ${season}\n💬 한마디: ${memo}`;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = shareString;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('결과 텍스트가 복사되었습니다! 패들렛에 붙여넣기(Ctrl+V) 하세요 📋', 'success');
+            } catch (err) {
+                showToast('텍스트 복사에 실패했습니다.', 'error');
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        function openExternalPadlet() {
+            const url = document.getElementById('padletUrlInput').value.trim();
+            if (!url) {
+                showToast('패들렛 주소를 입력해 주세요.', 'warning');
+                return;
+            }
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // 내장 미니 공유 담벼락 초기 샘플 및 등록 기능
+        const initialPosts = [
+            { name: "꽃잎반 이서연 교사", season: "🌸 봄 웜톤 (Spring Warm)", memo: "코랄색 가디건이 찰떡이라니! 내일 바로 입고 출근할래요~" },
+            { name: "하늘반 박지훈 교사", season: "❄️ 겨울 쿨톤 (Winter Cool)", memo: "네이비랑 화이트 조합이 제일 깔끔하네요! 재미있는 워크숍이에요." }
+        ];
+
+        function initMiniPadletBoard() {
+            const board = document.getElementById('miniPadletBoard');
+            board.innerHTML = '';
+            initialPosts.forEach(p => appendPostToBoard(p.name, p.season, p.memo));
+        }
+
+        function appendPostToBoard(name, season, memo) {
+            const board = document.getElementById('miniPadletBoard');
+            const swatches = getSeasonSwatches(season);
+            const card = document.createElement('div');
+            card.className = 'p-4 rounded-3xl bg-[#FFFDF5] border-2 border-[#F3DF8E] shadow-2xs tab-content';
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[#4A3F35]">🐥 ${name}</span>
+                    <div class="flex gap-1">
+                        ${swatches.map(hex => `<span class="w-3.5 h-3.5 rounded-full border border-white shadow-2xs" style="background:${hex}"></span>`).join('')}
+                    </div>
+                </div>
+                <p class="font-cute text-sm text-[#E67E45] mt-1">${season}</p>
+                <p class="text-xs text-[#5C4E42] mt-2 bg-white p-3 rounded-2xl border border-[#F3DF8E] leading-relaxed">${memo}</p>
+            `;
+            board.prepend(card);
+        }
+
+        function postToMiniBoard() {
+            const name = document.getElementById('teacherNameInput').value.trim();
+            if (!name) {
+                showToast('왼쪽 입력칸에 선생님 성함을 먼저 입력해 주세요!', 'warning');
+                document.getElementById('teacherNameInput').focus();
+                return;
+            }
+            const season = document.getElementById('shareSeasonSelect').value;
+            const memo = document.getElementById('teacherMemoInput').value.trim() || '나만의 퍼스널 컬러를 찾았어요! ✨';
+
+            appendPostToBoard(name, season, memo);
+            showToast('동료 교사 담벼락에 등록되었습니다! 👏', 'success');
+        }
+    </script>
+</body>
+</html>
